@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg border-0 mt-5">
+            <div class="card-header bg-dark text-white">
+                <h4 class="mb-0">Industrial AI Diagnostic</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Air Temperature (K)</label>
+                        <input type="number" step="any" name="air_temp" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Process Temperature (K)</label>
+                        <input type="number" step="any" name="process_temp" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Rotational Speed (RPM)</label>
+                        <input type="number" step="any" name="rpm" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Torque (Nm)</label>
+                        <input type="number" step="any" name="torque" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Tool Wear (min)</label>
+                        <input type="number" step="any" name="tool_wear" class="form-control" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 py-2">Run Audit</button>
+                </form>
+
+                {% if result %}
+                <div class="alert mt-4 text-center {% if 'HEALTHY' in result %}alert-success{% else %}alert-danger{% endif %}">
+                    <h3>{{ result }}</h3>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
